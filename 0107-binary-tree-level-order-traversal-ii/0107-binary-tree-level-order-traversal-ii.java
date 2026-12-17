@@ -17,21 +17,21 @@ class Solution {
     public List<List<Integer>> levelOrderBottom(TreeNode root) {
         if(root==null) return new ArrayList<>();
         Queue<TreeNode> q = new LinkedList<>();
-        List<List<Integer>> res = new ArrayList<>();
+        List<List<Integer>> res = new LinkedList<>();
         q.add(root);
 
         while(!q.isEmpty()){
             int size = q.size();
-            List<Integer> ans = new ArrayList<>();
+            List<Integer> ans = new LinkedList<>();
             for(int i=0;i<size;i++){
                 TreeNode temp = q.poll();
                 ans.add(temp.val);
                 if(temp.left!=null) q.add(temp.left);
                 if(temp.right!=null) q.add(temp.right);
             }
-            res.add(ans);
+            res.addFirst(ans);
         }
-        Collections.reverse(res);
+        // Collections.reverse(res);
         return res;
 
     }
